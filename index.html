@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XP News — Главная</title>
+  <link rel="icon" type="image/png" href="access/image/Логотип%20black.png">
+  <link rel="shortcut icon" type="image/png" href="access/image/Логотип%20black.png">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body data-page="home">
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="loader" id="loader">
+    <div class="loader__box">
+      <p>Загрузка портала...</p>
+      <div class="loader__bar"><span id="loaderProgress"></span></div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <nav class="nav nav--left">
+      <a href="news.html">Новости</a>
+      <a href="contacts.html">Контакты</a>
+    </nav>
+    <div class="header-brand">
+      <a class="logo logo--image" href="index.html" aria-label="На главную">
+        <img class="logo-img--theme-dark" src="access/image/Логотип.png" alt="Логотип портала">
+        <img class="logo-img--theme-light" src="access/image/Логотип black.png" alt="Логотип портала">
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Открыть меню" aria-expanded="false">
+        <span class="nav-toggle__icon" aria-hidden="true"></span>
+      </button>
+    </div>
+    <nav class="nav nav--right">
+      <a href="auth.html" id="accountNavLink">Вход/Регистрация</a>
+      <button id="themeToggle" class="btn btn--ghost" type="button" aria-label="Переключить тему">☀</button>
+    </nav>
+    <div class="mobile-nav" id="mobileNav" aria-label="Мобильное меню">
+      <div class="mobile-nav__links"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero reveal">
+      <div class="hero__main">
+        <p class="tag">Главная новость дня</p>
+        <h1 id="headlineTitle">Название новости дня</h1>
+        <p id="headlineLead">Краткое описание главной новости дня.</p>
+      </div>
+      <aside class="hero__meta hero__media" id="headlineMedia">
+        <img id="headlineImage" class="hero__thumb is-hidden" src="" alt="">
+        <div id="headlineMediaPlaceholder" class="hero__media-placeholder is-hidden">
+          <p class="muted">Обложка появится позже</p>
+        </div>
+      </aside>
+      <div class="hero__actions news-actions news-actions--spread">
+        <div class="news-actions__cluster">
+          <button class="btn" id="readHeadlineBtn" type="button">Читать далее</button>
+          <button class="btn btn--ghost btn--compact btn--like" type="button" id="headlineLikeBtn" data-news-id="" aria-label="Лайк" aria-pressed="false">
+            <span class="btn__like-icon" aria-hidden="true">♥</span>
+            <span class="btn__like-count" id="headlineLikeCount">0</span>
+          </button>
+        </div>
+        <button class="btn btn--ghost btn--compact news-actions__fav" type="button" id="headlineFavBtn" data-news-id="" aria-pressed="false" aria-label="Добавить в избранное">Избранное</button>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2>Рекомендованные новости</h2>
+      <p class="muted section__lead">Подборка обновляется с учётом отметок и совпадений по тегам.</p>
+      <div class="cards" id="recommendedList">
+        <article class="card"><h3>Заготовка новости #1</h3><p>Описание для карточки новости.</p></article>
+        <article class="card"><h3>Заготовка новости #2</h3><p>Описание для карточки новости.</p></article>
+        <article class="card"><h3>Заготовка новости #3</h3><p>Описание для карточки новости.</p></article>
+      </div>
+    </section>
+
+    <section class="section section--about reveal">
+      <h2>О сервисе</h2>
+      <p class="about-service__lead">XP News — ежедневный обзор событий игровой индустрии.</p>
+      <p class="muted">Спокойная подача без лишнего шума: от крупных релизов до заметных обновлений и инсайдов.</p>
+      <p class="muted">Без пустого кликбейта — только то, что помогает ориентироваться в индустрии и в отдельных играх.</p>
+      <p class="muted">Материалы можно читать в удобном темпе и возвращаться к темам, которые актуальны сейчас.</p>
+
+      <div class="about-service__block">
+        <h3 class="about-service__subhead">На портале можно:</h3>
+        <ul class="about-service__list">
+          <li>следить за релизами, обновлениями и утечками в одном потоке</li>
+          <li>читать обзоры без лишней «воды»</li>
+          <li>видеть тренды индустрии в сжатом виде</li>
+          <li>находить детали, пасхалки и смыслы между строк</li>
+        </ul>
+      </div>
+
+      <div class="about-service__block">
+        <h3 class="about-service__subhead">Почему мы?</h3>
+        <div class="about-service__pillgrid">
+          <article class="about-service__point">
+            <h4>Без мусора</h4>
+            
+            <p class="muted">Только важные новости — без кликбейта и лишнего шума</p>
+          </article>
+          <article class="about-service__point">
+            <h4>Быстро</h4>
+            <p class="muted">Свежие материалы появляются без лишних задержек.</p>
+          </article>
+          <article class="about-service__point">
+            <h4>С пониманием</h4>
+            <p class="muted">Тексты с контекстом: не пересказ релизов, а суть и последствия.</p>
+          </article>
+          <article class="about-service__point">
+            <h4>Для игроков</h4>
+            <p class="muted">Контент делают люди, которые сами играют</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="about-service__block">
+        <h3 class="about-service__subhead">В ленте и подборках:</h3>
+        <ul class="about-service__list">
+          <li>Горячие новости индустрии</li>
+          <li>Обзоры игр</li>
+          <li>Аналитика и разборы</li>
+          <li>Утечки и слухи</li>
+          <li>Киберспорт</li>
+          <li>Подборки и рекомендации</li>
+        </ul>
+      </div>
+
+      <p class="about-service__tagline">XP News — от оперативных новостей до разборов. Всё для спокойного чтения об индустрии.</p>
+    </section>
+
+    <section class="section reveal">
+      <h2>Предложить свою новость</h2>
+      <p class="muted section__lead">Заполните поля, чтобы предложить тему или ссылку для возможного включения в ленту.</p>
+      <form class="form" id="suggestForm">
+        <label>Заголовок<input type="text" name="title" required></label>
+        <label>Теги<input type="text" name="tags" placeholder="например: RPG, киберспорт"></label>
+        <label>Ссылка<input type="url" name="url" placeholder="https://"></label>
+        <label>Краткое описание<textarea name="description" rows="4" required></textarea></label>
+        <div class="progress"><span id="formProgress"></span></div>
+        <button class="btn" type="submit">Отправить</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a href="news.html">Все новости</a>
+    <a href="contacts.html">Поддержка</a>
+    <a href="auth.html">Вход</a>
+    <span class="site-footer__copy">© 2026 XP News</span>
+  </footer>
+
+  <dialog id="newsModal" class="modal modal--news">
+    <article class="modal-news">
+      <div id="modalImageWrap" class="modal-news__media is-hidden">
+        <img id="modalImage" src="" alt="">
+      </div>
+      <div id="modalVideoWrap" class="modal-news__media is-hidden">
+        <video id="modalVideo" controls playsinline></video>
+      </div>
+      <header class="modal-news__head">
+        <h3 id="modalTitle">Новость</h3>
+      </header>
+      <div id="modalText" class="modal-news__body"></div>
+      <div class="news-actions news-actions--modal modal-news__engagement news-actions--spread">
+        <button class="btn btn--ghost btn--compact btn--like" type="button" id="modalLikeBtn" aria-label="Лайк" aria-pressed="false">
+          <span class="btn__like-icon" aria-hidden="true">♥</span>
+          <span class="btn__like-count" id="modalLikeCount">0</span>
+        </button>
+        <button class="btn btn--ghost btn--compact news-actions__fav" type="button" id="modalFavBtn" aria-pressed="false" aria-label="Добавить в избранное">Избранное</button>
+      </div>
+      <footer class="modal-news__footer">
+        <button class="btn btn--ghost" type="button" id="closeModalBtn">Свернуть</button>
+      </footer>
+    </article>
+  </dialog>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

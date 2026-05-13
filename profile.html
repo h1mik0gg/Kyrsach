@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XP News — Личный кабинет</title>
+  <link rel="icon" type="image/png" href="access/image/Логотип%20black.png">
+  <link rel="shortcut icon" type="image/png" href="access/image/Логотип%20black.png">
+  <link rel="stylesheet" href="css/profile.css">
+</head>
+<body data-page="profile">
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav nav--left">
+      <a href="news.html">Новости</a>
+      <a href="contacts.html">Контакты</a>
+    </nav>
+    <div class="header-brand">
+      <a class="logo logo--image" href="index.html" aria-label="На главную">
+        <img class="logo-img--theme-dark" src="access/image/Логотип.png" alt="Логотип портала">
+        <img class="logo-img--theme-light" src="access/image/Логотип black.png" alt="Логотип портала">
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Открыть меню" aria-expanded="false">
+        <span class="nav-toggle__icon" aria-hidden="true"></span>
+      </button>
+    </div>
+    <nav class="nav nav--right">
+      <a href="profile.html" id="accountNavLink" class="active">Личный кабинет</a>
+      <button id="themeToggle" class="btn btn--ghost" type="button" aria-label="Переключить тему">☀</button>
+    </nav>
+    <div class="mobile-nav" id="mobileNav" aria-label="Мобильное меню">
+      <div class="mobile-nav__links"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section reveal">
+      <h1>Личный кабинет</h1>
+      <p class="muted">Сохранённые материалы, отметки «нравится» и недавние просмотры — в одном разделе.</p>
+    </section>
+
+    <section class="section reveal">
+      <h2>Избранное</h2>
+      <p class="muted section__lead">Материалы из ленты или карточек, отмеченные кнопкой «Избранное».</p>
+      <div class="cards profile-list" id="profileFavoritesList"></div>
+    </section>
+
+    <section class="section reveal">
+      <h2>Понравилось</h2>
+      <p class="muted section__lead">Материалы, для которых нажата кнопка с сердечком.</p>
+      <div class="cards profile-list" id="profileLikedList"></div>
+    </section>
+
+    <section class="section reveal">
+      <h2>История просмотров</h2>
+      <p class="muted section__lead">Материалы, которые открывали в окне с полным текстом; выше — более свежие по времени.</p>
+      <div class="cards profile-list" id="profileHistoryList"></div>
+    </section>
+
+    <section class="section reveal">
+      <h2>Подписки</h2>
+      <p class="muted section__lead">Теги из каталога новостей.</p>
+      <div class="subscriptions-toolbar">
+        <div id="subscriptionsTagsList" class="subscriptions-tags"></div>
+        <div class="subscriptions-toolbar__buttons">
+          <button type="button" class="btn btn--ghost btn--compact" id="openSubTagsBtn">Добавить</button>
+          <button type="button" class="btn btn--ghost btn--compact" id="saveSubTagsBtn" disabled>Сохранить</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal profile-logout">
+      <button class="btn btn--ghost" id="logoutBtn" type="button">Выйти из аккаунта</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a href="index.html">На главную</a>
+    <a href="news.html">Все новости</a>
+    <a href="contacts.html">Поддержка</a>
+    <span class="site-footer__copy">© 2026 XP News</span>
+  </footer>
+
+  <dialog id="newsModal" class="modal modal--news">
+    <article class="modal-news">
+      <div id="modalImageWrap" class="modal-news__media is-hidden">
+        <img id="modalImage" src="" alt="">
+      </div>
+      <div id="modalVideoWrap" class="modal-news__media is-hidden">
+        <video id="modalVideo" controls playsinline></video>
+      </div>
+      <header class="modal-news__head">
+        <h3 id="modalTitle">Детали новости</h3>
+      </header>
+      <div id="modalText" class="modal-news__body"></div>
+      <div class="news-actions news-actions--modal modal-news__engagement news-actions--spread">
+        <button class="btn btn--ghost btn--compact btn--like" type="button" id="modalLikeBtn" aria-label="Лайк" aria-pressed="false">
+          <span class="btn__like-icon" aria-hidden="true">♥</span>
+          <span class="btn__like-count" id="modalLikeCount">0</span>
+        </button>
+        <button class="btn btn--ghost btn--compact news-actions__fav" type="button" id="modalFavBtn" aria-pressed="false" aria-label="Добавить в избранное">Избранное</button>
+      </div>
+      <footer class="modal-news__footer">
+        <button class="btn btn--ghost" type="button" id="closeModalBtn">Свернуть</button>
+      </footer>
+    </article>
+  </dialog>
+
+  <dialog id="subTagsModal" class="modal modal--tags" aria-labelledby="subTagsModalTitle">
+    <div class="modal-tags">
+      <h3 id="subTagsModalTitle" class="modal-tags__title">Подписки по тегам</h3>
+      <p class="muted modal-tags__lead">Отметьте нужные теги и подтвердите выбор кнопкой «Выбрать».</p>
+      <div id="subTagsPicker" class="sub-tags-picker"></div>
+      <div class="modal-tags__actions">
+        <button type="button" class="btn btn--ghost" id="subTagsCancelBtn">Отмена</button>
+        <button type="button" class="btn" id="subTagsSaveBtn">Выбрать</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

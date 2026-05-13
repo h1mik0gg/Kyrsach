@@ -1,0 +1,35 @@
+@import url("./styles.css");
+
+body[data-page="contacts"] .card p {
+  margin: 0;
+}
+
+body[data-page="contacts"] .card a {
+  color: var(--accent-2);
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition:
+    color 0.2s ease,
+    text-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+body[data-page="contacts"] .card a:hover {
+  color: var(--accent);
+  text-shadow: 0 0 20px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+body[data-page="contacts"] .card a:active {
+  transform: scale(0.98);
+}
+
+body[data-page="contacts"] .card a:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent-2) 65%, transparent);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+html[data-theme="light"] body[data-page="contacts"] .card a:hover {
+  text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 28%, transparent);
+}
